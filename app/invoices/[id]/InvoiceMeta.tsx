@@ -23,11 +23,11 @@ export default function InvoiceMeta({ invoice }: { invoice: Invoice }) {
         {invoice.owner?.showBeneficiaryOnInvoice && (
           <div className="px-1">
             <div className="flex">
-              <p className="font-semibold whitespace-nowrap">Beneficiary Name :</p>
+              <p className="font-semibold whitespace-nowrap">Work Name :</p>
               <span className="ml-3 uppercase">{invoice.beneficiaryName ?? ""}</span>
             </div>
             <div className="mt-1 flex">
-              <p className="font-semibold whitespace-nowrap">TIN No. :</p>
+              <p className="font-semibold whitespace-nowrap">Work Code :</p>
               <span className="ml-3">{invoice.beneficiaryTin ?? ""}</span>
             </div>
           </div>

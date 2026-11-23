@@ -2,7 +2,7 @@
 
 /**
  * Per-user switch: when on, the Create/Edit Invoice form asks for a
- * Beneficiary Name and TIN No. and the invoice prints them.
+ * Work Name and Work Code and the invoice prints them.
  */
 export default function BeneficiaryToggle({
   checked,
@@ -17,7 +17,7 @@ export default function BeneficiaryToggle({
     <div className="flex items-start justify-between gap-4 rounded-lg border border-slate-200 bg-white px-3 py-2.5 sm:col-span-2">
       <div>
         <p className="text-sm font-medium text-slate-700">
-          Beneficiary Name &amp; TIN No. on invoice
+          Work Name &amp; Work Code on invoice
         </p>
         <p className="mt-0.5 text-xs text-slate-500">
           When on, these two fields are asked on Create Invoice and printed below
@@ -28,7 +28,7 @@ export default function BeneficiaryToggle({
         type="button"
         role="switch"
         aria-checked={checked}
-        aria-label="Show Beneficiary Name and TIN No. on invoice"
+        aria-label="Show Work Name and Work Code on invoice"
         disabled={disabled}
         onClick={() => onChange(!checked)}
         className={`relative mt-0.5 inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${

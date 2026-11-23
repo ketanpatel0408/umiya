@@ -71,11 +71,11 @@ export function MetadataSection({ form, updateField }: Props) {
 export function BeneficiarySection({ form, updateField }: Props) {
   return (
     <SectionCard
-      title="Beneficiary Details"
+      title="Work Details"
       description="Printed below the buyer GSTIN on the invoice"
       icon={UserCheck}
     >
-      <Field label="Beneficiary Name">
+      <Field label="Work Name">
         <input
           className={inputClass}
           value={form.beneficiaryName}
@@ -83,7 +83,7 @@ export function BeneficiarySection({ form, updateField }: Props) {
           onChange={(e) => updateField("beneficiaryName", e.target.value)}
         />
       </Field>
-      <Field label="TIN No.">
+      <Field label="Work Code">
         <input
           className={inputClass}
           value={form.beneficiaryTin}
