@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { Prisma, UserRole } from "@/generated/prisma/client";
+import { MemoType, Prisma, UserRole } from "@/generated/prisma/client";
 import { requireAdmin } from "@/lib/auth/guards";
 import { hashPassword, isStrongPassword } from "@/lib/auth/password";
 import { isValidSignatureImage } from "@/lib/signature";
@@ -29,9 +29,11 @@ const USER_SELECT = {
   signatureImage: true,
   invoiceNumberFormat: true,
   showBeneficiaryOnInvoice: true,
+  memoType: true,
 } as const;
 
 const VALID_ROLES = Object.values(UserRole);
+const VALID_MEMO_TYPES = Object.values(MemoType);
 
 type IncomingPatch = {
   fullName?: unknown;
@@ -53,6 +55,7 @@ type IncomingPatch = {
   signatureImage?: unknown;
   invoiceNumberFormat?: unknown;
   showBeneficiaryOnInvoice?: unknown;
+  memoType?: unknown;
 };
 
 const SELLER_FIELDS = [
@@ -170,6 +173,14 @@ export async function PATCH(
       errors.push("showBeneficiaryOnInvoice must be a boolean");
     } else {
       data.showBeneficiaryOnInvoice = body.showBeneficiaryOnInvoice;
+    }
+  }
+
+  if (body.memoType !== undefined) {
+    if (!VALID_MEMO_TYPES.includes(body.memoType as MemoType)) {
+      errors.push(`memoType must be one of: ${VALID_MEMO_TYPES.join(", ")}`);
+    } else {
+      data.memoType = body.memoType as MemoType;
     }
   }
 

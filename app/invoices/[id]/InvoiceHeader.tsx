@@ -33,7 +33,9 @@ export default function InvoiceHeader({ invoice }: { invoice: Invoice }) {
       )}
 
       <div className="flex border-b border-current text-sm font-bold">
-        <div className="flex-1 p-1 text-left">Cash Memo</div>
+        <div className="flex-1 p-1 text-left">
+          {invoice.owner?.memoType === "DEBIT" ? "Debit Memo" : "Cash Memo"}
+        </div>
         <div className="flex-1 p-1 text-center">
           {invoice.taxType === "LUMPSUM" ? "BILL OF SUPPLY" : "TAX INVOICE"}
         </div>

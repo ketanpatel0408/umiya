@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { Prisma, UserRole } from "@/generated/prisma/client";
+import { MemoType, Prisma, UserRole } from "@/generated/prisma/client";
 import { requireAdmin } from "@/lib/auth/guards";
 import { hashPassword, isStrongPassword } from "@/lib/auth/password";
 import { isValidSignatureImage } from "@/lib/signature";
 import { validateInvoiceNumberFormat } from "@/lib/invoiceNumber";
 
 const VALID_ROLES = Object.values(UserRole);
+const VALID_MEMO_TYPES = Object.values(MemoType);
 
 export async function GET() {
   const auth = await requireAdmin();
@@ -37,6 +38,7 @@ export async function GET() {
       signatureImage: true,
       invoiceNumberFormat: true,
       showBeneficiaryOnInvoice: true,
+      memoType: true,
     },
   });
 
@@ -63,6 +65,7 @@ type IncomingUser = {
   signatureImage?: unknown;
   invoiceNumberFormat?: unknown;
   showBeneficiaryOnInvoice?: unknown;
+  memoType?: unknown;
 };
 
 function isNonEmptyString(value: unknown): value is string {
@@ -110,6 +113,12 @@ export async function POST(request: NextRequest) {
   ) {
     errors.push("showBeneficiaryOnInvoice must be a boolean");
   }
+  if (
+    body.memoType !== undefined &&
+    !VALID_MEMO_TYPES.includes(body.memoType as MemoType)
+  ) {
+    errors.push(`memoType must be one of: ${VALID_MEMO_TYPES.join(", ")}`);
+  }
   const role = isNonEmptyString(body.role) ? body.role : "USER";
   if (!VALID_ROLES.includes(role as UserRole)) {
     errors.push(`role must be one of: ${VALID_ROLES.join(", ")}`);
@@ -145,6 +154,7 @@ export async function POST(request: NextRequest) {
         signatureImage,
         invoiceNumberFormat,
         showBeneficiaryOnInvoice: body.showBeneficiaryOnInvoice === true,
+        memoType: body.memoType === MemoType.DEBIT ? MemoType.DEBIT : MemoType.CASH,
       },
       select: {
         id: true,
@@ -168,6 +178,7 @@ export async function POST(request: NextRequest) {
         signatureImage: true,
         invoiceNumberFormat: true,
         showBeneficiaryOnInvoice: true,
+        memoType: true,
       },
     });
 

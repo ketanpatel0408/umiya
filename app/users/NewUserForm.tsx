@@ -9,6 +9,7 @@ import SignatureInput from "./SignatureInput";
 import InvoiceNumberFormatInput from "./InvoiceNumberFormatInput";
 import { validateInvoiceNumberFormat } from "@/lib/invoiceNumber";
 import BeneficiaryToggle from "./BeneficiaryToggle";
+import MemoTypeRadio from "./MemoTypeRadio";
 import { Alert, CardHeader, btnPrimary, btnSecondary, inputBase, labelBase } from "../components/ui";
 import Select from "../components/Select";
 
@@ -204,6 +205,12 @@ export default function NewUserForm({
         <BeneficiaryToggle
           checked={seller.showBeneficiaryOnInvoice}
           onChange={(v) => updateSeller("showBeneficiaryOnInvoice", v)}
+          disabled={saving}
+        />
+        <MemoTypeRadio
+          name="memoType-new"
+          value={seller.memoType}
+          onChange={(v) => updateSeller("memoType", v)}
           disabled={saving}
         />
       </div>

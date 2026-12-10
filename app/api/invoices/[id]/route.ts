@@ -56,12 +56,13 @@ export async function GET(
       where: { id: Number(id) },
       include: {
         items: true,
-        // Signature and the beneficiary toggle are read live from the owner,
+        // Signature, the beneficiary toggle and memo type are read live from the owner,
         // so they reflect their profile.
         owner: {
           select: {
             signatureImage: true,
             showBeneficiaryOnInvoice: true,
+            memoType: true,
             invoiceNumberFormat: true,
           },
         },

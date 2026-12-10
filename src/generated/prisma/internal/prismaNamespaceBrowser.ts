@@ -95,6 +95,7 @@ export const UserScalarFieldEnum = {
   bankIfscCode: 'bankIfscCode',
   signatureImage: 'signatureImage',
   showBeneficiaryOnInvoice: 'showBeneficiaryOnInvoice',
+  memoType: 'memoType',
   invoiceNumberFormat: 'invoiceNumberFormat',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
