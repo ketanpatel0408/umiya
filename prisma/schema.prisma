@@ -21,6 +21,12 @@ enum InvoiceTaxType {
   LUMPSUM
 }
 
+// Label printed at the top-left of the user's invoices.
+enum MemoType {
+  CASH
+  DEBIT
+}
+
 enum UserRole {
   ADMIN
   USER
@@ -65,6 +71,10 @@ model User {
   // Beneficiary Name and TIN No. and the invoice prints them under the buyer
   // GSTIN. Read live from the owner, so turning it off hides them everywhere.
   showBeneficiaryOnInvoice Boolean @default(false)
+
+  // "Cash Memo" (default) or "Debit Memo", printed at the top-left of this
+  // user's invoices. Read live from the owner.
+  memoType MemoType @default(CASH)
 
   // Invoice number template, e.g. "KE/{FY}/{N3}" (see src/lib/invoiceNumber.ts).
   // Null = default "{FY}/{N}" -> "26-27/01".

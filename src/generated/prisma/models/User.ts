@@ -55,6 +55,7 @@ export type UserMinAggregateOutputType = {
   bankIfscCode: string | null
   signatureImage: string | null
   showBeneficiaryOnInvoice: boolean | null
+  memoType: $Enums.MemoType | null
   invoiceNumberFormat: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -82,6 +83,7 @@ export type UserMaxAggregateOutputType = {
   bankIfscCode: string | null
   signatureImage: string | null
   showBeneficiaryOnInvoice: boolean | null
+  memoType: $Enums.MemoType | null
   invoiceNumberFormat: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -109,6 +111,7 @@ export type UserCountAggregateOutputType = {
   bankIfscCode: number
   signatureImage: number
   showBeneficiaryOnInvoice: number
+  memoType: number
   invoiceNumberFormat: number
   createdAt: number
   updatedAt: number
@@ -146,6 +149,7 @@ export type UserMinAggregateInputType = {
   bankIfscCode?: true
   signatureImage?: true
   showBeneficiaryOnInvoice?: true
+  memoType?: true
   invoiceNumberFormat?: true
   createdAt?: true
   updatedAt?: true
@@ -173,6 +177,7 @@ export type UserMaxAggregateInputType = {
   bankIfscCode?: true
   signatureImage?: true
   showBeneficiaryOnInvoice?: true
+  memoType?: true
   invoiceNumberFormat?: true
   createdAt?: true
   updatedAt?: true
@@ -200,6 +205,7 @@ export type UserCountAggregateInputType = {
   bankIfscCode?: true
   signatureImage?: true
   showBeneficiaryOnInvoice?: true
+  memoType?: true
   invoiceNumberFormat?: true
   createdAt?: true
   updatedAt?: true
@@ -314,6 +320,7 @@ export type UserGroupByOutputType = {
   bankIfscCode: string | null
   signatureImage: string | null
   showBeneficiaryOnInvoice: boolean
+  memoType: $Enums.MemoType
   invoiceNumberFormat: string | null
   createdAt: Date
   updatedAt: Date
@@ -364,6 +371,7 @@ export type UserWhereInput = {
   bankIfscCode?: Prisma.StringNullableFilter<"User"> | string | null
   signatureImage?: Prisma.StringNullableFilter<"User"> | string | null
   showBeneficiaryOnInvoice?: Prisma.BoolFilter<"User"> | boolean
+  memoType?: Prisma.EnumMemoTypeFilter<"User"> | $Enums.MemoType
   invoiceNumberFormat?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -394,6 +402,7 @@ export type UserOrderByWithRelationInput = {
   bankIfscCode?: Prisma.SortOrderInput | Prisma.SortOrder
   signatureImage?: Prisma.SortOrderInput | Prisma.SortOrder
   showBeneficiaryOnInvoice?: Prisma.SortOrder
+  memoType?: Prisma.SortOrder
   invoiceNumberFormat?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -427,6 +436,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   bankIfscCode?: Prisma.StringNullableFilter<"User"> | string | null
   signatureImage?: Prisma.StringNullableFilter<"User"> | string | null
   showBeneficiaryOnInvoice?: Prisma.BoolFilter<"User"> | boolean
+  memoType?: Prisma.EnumMemoTypeFilter<"User"> | $Enums.MemoType
   invoiceNumberFormat?: Prisma.StringNullableFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
@@ -457,6 +467,7 @@ export type UserOrderByWithAggregationInput = {
   bankIfscCode?: Prisma.SortOrderInput | Prisma.SortOrder
   signatureImage?: Prisma.SortOrderInput | Prisma.SortOrder
   showBeneficiaryOnInvoice?: Prisma.SortOrder
+  memoType?: Prisma.SortOrder
   invoiceNumberFormat?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -492,6 +503,7 @@ export type UserScalarWhereWithAggregatesInput = {
   bankIfscCode?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   signatureImage?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   showBeneficiaryOnInvoice?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  memoType?: Prisma.EnumMemoTypeWithAggregatesFilter<"User"> | $Enums.MemoType
   invoiceNumberFormat?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
@@ -518,6 +530,7 @@ export type UserCreateInput = {
   bankIfscCode?: string | null
   signatureImage?: string | null
   showBeneficiaryOnInvoice?: boolean
+  memoType?: $Enums.MemoType
   invoiceNumberFormat?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -548,6 +561,7 @@ export type UserUncheckedCreateInput = {
   bankIfscCode?: string | null
   signatureImage?: string | null
   showBeneficiaryOnInvoice?: boolean
+  memoType?: $Enums.MemoType
   invoiceNumberFormat?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -577,6 +591,7 @@ export type UserUpdateInput = {
   bankIfscCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signatureImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showBeneficiaryOnInvoice?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memoType?: Prisma.EnumMemoTypeFieldUpdateOperationsInput | $Enums.MemoType
   invoiceNumberFormat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -607,6 +622,7 @@ export type UserUncheckedUpdateInput = {
   bankIfscCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signatureImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showBeneficiaryOnInvoice?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memoType?: Prisma.EnumMemoTypeFieldUpdateOperationsInput | $Enums.MemoType
   invoiceNumberFormat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -637,6 +653,7 @@ export type UserCreateManyInput = {
   bankIfscCode?: string | null
   signatureImage?: string | null
   showBeneficiaryOnInvoice?: boolean
+  memoType?: $Enums.MemoType
   invoiceNumberFormat?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -663,6 +680,7 @@ export type UserUpdateManyMutationInput = {
   bankIfscCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signatureImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showBeneficiaryOnInvoice?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memoType?: Prisma.EnumMemoTypeFieldUpdateOperationsInput | $Enums.MemoType
   invoiceNumberFormat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -690,6 +708,7 @@ export type UserUncheckedUpdateManyInput = {
   bankIfscCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signatureImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showBeneficiaryOnInvoice?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memoType?: Prisma.EnumMemoTypeFieldUpdateOperationsInput | $Enums.MemoType
   invoiceNumberFormat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -717,6 +736,7 @@ export type UserCountOrderByAggregateInput = {
   bankIfscCode?: Prisma.SortOrder
   signatureImage?: Prisma.SortOrder
   showBeneficiaryOnInvoice?: Prisma.SortOrder
+  memoType?: Prisma.SortOrder
   invoiceNumberFormat?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -748,6 +768,7 @@ export type UserMaxOrderByAggregateInput = {
   bankIfscCode?: Prisma.SortOrder
   signatureImage?: Prisma.SortOrder
   showBeneficiaryOnInvoice?: Prisma.SortOrder
+  memoType?: Prisma.SortOrder
   invoiceNumberFormat?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -775,6 +796,7 @@ export type UserMinOrderByAggregateInput = {
   bankIfscCode?: Prisma.SortOrder
   signatureImage?: Prisma.SortOrder
   showBeneficiaryOnInvoice?: Prisma.SortOrder
+  memoType?: Prisma.SortOrder
   invoiceNumberFormat?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -804,6 +826,10 @@ export type BoolFieldUpdateOperationsInput = {
 
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
+}
+
+export type EnumMemoTypeFieldUpdateOperationsInput = {
+  set?: $Enums.MemoType
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -884,6 +910,7 @@ export type UserCreateWithoutPasswordResetTokensInput = {
   bankIfscCode?: string | null
   signatureImage?: string | null
   showBeneficiaryOnInvoice?: boolean
+  memoType?: $Enums.MemoType
   invoiceNumberFormat?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -913,6 +940,7 @@ export type UserUncheckedCreateWithoutPasswordResetTokensInput = {
   bankIfscCode?: string | null
   signatureImage?: string | null
   showBeneficiaryOnInvoice?: boolean
+  memoType?: $Enums.MemoType
   invoiceNumberFormat?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -957,6 +985,7 @@ export type UserUpdateWithoutPasswordResetTokensInput = {
   bankIfscCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signatureImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showBeneficiaryOnInvoice?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memoType?: Prisma.EnumMemoTypeFieldUpdateOperationsInput | $Enums.MemoType
   invoiceNumberFormat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -986,6 +1015,7 @@ export type UserUncheckedUpdateWithoutPasswordResetTokensInput = {
   bankIfscCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signatureImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showBeneficiaryOnInvoice?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memoType?: Prisma.EnumMemoTypeFieldUpdateOperationsInput | $Enums.MemoType
   invoiceNumberFormat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1014,6 +1044,7 @@ export type UserCreateWithoutInvoicesInput = {
   bankIfscCode?: string | null
   signatureImage?: string | null
   showBeneficiaryOnInvoice?: boolean
+  memoType?: $Enums.MemoType
   invoiceNumberFormat?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1043,6 +1074,7 @@ export type UserUncheckedCreateWithoutInvoicesInput = {
   bankIfscCode?: string | null
   signatureImage?: string | null
   showBeneficiaryOnInvoice?: boolean
+  memoType?: $Enums.MemoType
   invoiceNumberFormat?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1087,6 +1119,7 @@ export type UserUpdateWithoutInvoicesInput = {
   bankIfscCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signatureImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showBeneficiaryOnInvoice?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memoType?: Prisma.EnumMemoTypeFieldUpdateOperationsInput | $Enums.MemoType
   invoiceNumberFormat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1116,6 +1149,7 @@ export type UserUncheckedUpdateWithoutInvoicesInput = {
   bankIfscCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signatureImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showBeneficiaryOnInvoice?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memoType?: Prisma.EnumMemoTypeFieldUpdateOperationsInput | $Enums.MemoType
   invoiceNumberFormat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1144,6 +1178,7 @@ export type UserCreateWithoutInvoiceSequencesInput = {
   bankIfscCode?: string | null
   signatureImage?: string | null
   showBeneficiaryOnInvoice?: boolean
+  memoType?: $Enums.MemoType
   invoiceNumberFormat?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1173,6 +1208,7 @@ export type UserUncheckedCreateWithoutInvoiceSequencesInput = {
   bankIfscCode?: string | null
   signatureImage?: string | null
   showBeneficiaryOnInvoice?: boolean
+  memoType?: $Enums.MemoType
   invoiceNumberFormat?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -1217,6 +1253,7 @@ export type UserUpdateWithoutInvoiceSequencesInput = {
   bankIfscCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signatureImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showBeneficiaryOnInvoice?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memoType?: Prisma.EnumMemoTypeFieldUpdateOperationsInput | $Enums.MemoType
   invoiceNumberFormat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1246,6 +1283,7 @@ export type UserUncheckedUpdateWithoutInvoiceSequencesInput = {
   bankIfscCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   signatureImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   showBeneficiaryOnInvoice?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  memoType?: Prisma.EnumMemoTypeFieldUpdateOperationsInput | $Enums.MemoType
   invoiceNumberFormat?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1324,6 +1362,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   bankIfscCode?: boolean
   signatureImage?: boolean
   showBeneficiaryOnInvoice?: boolean
+  memoType?: boolean
   invoiceNumberFormat?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1355,6 +1394,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   bankIfscCode?: boolean
   signatureImage?: boolean
   showBeneficiaryOnInvoice?: boolean
+  memoType?: boolean
   invoiceNumberFormat?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1382,6 +1422,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   bankIfscCode?: boolean
   signatureImage?: boolean
   showBeneficiaryOnInvoice?: boolean
+  memoType?: boolean
   invoiceNumberFormat?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1409,13 +1450,14 @@ export type UserSelectScalar = {
   bankIfscCode?: boolean
   signatureImage?: boolean
   showBeneficiaryOnInvoice?: boolean
+  memoType?: boolean
   invoiceNumberFormat?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   lastLoginAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "username" | "passwordHash" | "fullName" | "email" | "role" | "isActive" | "sellerName" | "sellerPhone" | "sellerAddress" | "sellerGSTIN" | "sellerPAN" | "sellerState" | "sellerStateCode" | "bankName" | "bankBranchName" | "bankAccountNumber" | "bankIfscCode" | "signatureImage" | "showBeneficiaryOnInvoice" | "invoiceNumberFormat" | "createdAt" | "updatedAt" | "lastLoginAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "username" | "passwordHash" | "fullName" | "email" | "role" | "isActive" | "sellerName" | "sellerPhone" | "sellerAddress" | "sellerGSTIN" | "sellerPAN" | "sellerState" | "sellerStateCode" | "bankName" | "bankBranchName" | "bankAccountNumber" | "bankIfscCode" | "signatureImage" | "showBeneficiaryOnInvoice" | "memoType" | "invoiceNumberFormat" | "createdAt" | "updatedAt" | "lastLoginAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   invoices?: boolean | Prisma.User$invoicesArgs<ExtArgs>
   passwordResetTokens?: boolean | Prisma.User$passwordResetTokensArgs<ExtArgs>
@@ -1453,6 +1495,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     bankIfscCode: string | null
     signatureImage: string | null
     showBeneficiaryOnInvoice: boolean
+    memoType: $Enums.MemoType
     invoiceNumberFormat: string | null
     createdAt: Date
     updatedAt: Date
@@ -1903,6 +1946,7 @@ export interface UserFieldRefs {
   readonly bankIfscCode: Prisma.FieldRef<"User", 'String'>
   readonly signatureImage: Prisma.FieldRef<"User", 'String'>
   readonly showBeneficiaryOnInvoice: Prisma.FieldRef<"User", 'Boolean'>
+  readonly memoType: Prisma.FieldRef<"User", 'MemoType'>
   readonly invoiceNumberFormat: Prisma.FieldRef<"User", 'String'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>

@@ -1,5 +1,7 @@
 export type UserRole = "ADMIN" | "USER";
 
+export type MemoType = "CASH" | "DEBIT";
+
 export type ManagedUser = {
   id: number;
   username: string;
@@ -23,6 +25,7 @@ export type ManagedUser = {
   signatureImage: string | null;
   invoiceNumberFormat: string | null;
   showBeneficiaryOnInvoice: boolean;
+  memoType: MemoType;
 };
 
 export type SellerDetailsForm = {
@@ -43,6 +46,8 @@ export type SellerDetailsForm = {
   invoiceNumberFormat: string;
   /** Ask for Beneficiary Name / TIN No. on invoices and print them. */
   showBeneficiaryOnInvoice: boolean;
+  /** Printed top-left on invoices: "Cash Memo" (default) or "Debit Memo". */
+  memoType: MemoType;
 };
 
 export function emptySellerDetails(): SellerDetailsForm {
@@ -61,5 +66,6 @@ export function emptySellerDetails(): SellerDetailsForm {
     signatureImage: "",
     invoiceNumberFormat: "",
     showBeneficiaryOnInvoice: false,
+    memoType: "CASH",
   };
 }

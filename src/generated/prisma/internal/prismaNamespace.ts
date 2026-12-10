@@ -851,6 +851,7 @@ export const UserScalarFieldEnum = {
   bankIfscCode: 'bankIfscCode',
   signatureImage: 'signatureImage',
   showBeneficiaryOnInvoice: 'showBeneficiaryOnInvoice',
+  memoType: 'memoType',
   invoiceNumberFormat: 'invoiceNumberFormat',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -1034,6 +1035,20 @@ export type ListEnumUserRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$Pri
  * Reference to a field of type 'Boolean'
  */
 export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
+ * Reference to a field of type 'MemoType'
+ */
+export type EnumMemoTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MemoType'>
+    
+
+
+/**
+ * Reference to a field of type 'MemoType[]'
+ */
+export type ListEnumMemoTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MemoType[]'>
     
 
 

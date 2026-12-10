@@ -9,6 +9,7 @@ import SignatureInput from "./SignatureInput";
 import InvoiceNumberFormatInput from "./InvoiceNumberFormatInput";
 import { validateInvoiceNumberFormat } from "@/lib/invoiceNumber";
 import BeneficiaryToggle from "./BeneficiaryToggle";
+import MemoTypeRadio from "./MemoTypeRadio";
 import { btnPrimary, btnSecondary, btnSmall, initials, inputBase } from "../components/ui";
 import Select from "../components/Select";
 
@@ -30,6 +31,7 @@ function sellerFromUser(user: ManagedUser): SellerDetailsForm {
     signatureImage: user.signatureImage ?? "",
     invoiceNumberFormat: user.invoiceNumberFormat ?? "",
     showBeneficiaryOnInvoice: user.showBeneficiaryOnInvoice,
+    memoType: user.memoType ?? "CASH",
   };
 }
 
@@ -350,6 +352,12 @@ export default function UserRow({
               <BeneficiaryToggle
                 checked={seller.showBeneficiaryOnInvoice}
                 onChange={(v) => updateSeller("showBeneficiaryOnInvoice", v)}
+                disabled={busy}
+              />
+              <MemoTypeRadio
+                name={`memoType-${user.id}`}
+                value={seller.memoType}
+                onChange={(v) => updateSeller("memoType", v)}
                 disabled={busy}
               />
             </div>

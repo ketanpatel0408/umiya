@@ -27,6 +27,14 @@ export const InvoiceTaxType = {
 export type InvoiceTaxType = (typeof InvoiceTaxType)[keyof typeof InvoiceTaxType]
 
 
+export const MemoType = {
+  CASH: 'CASH',
+  DEBIT: 'DEBIT'
+} as const
+
+export type MemoType = (typeof MemoType)[keyof typeof MemoType]
+
+
 export const UserRole = {
   ADMIN: 'ADMIN',
   USER: 'USER'

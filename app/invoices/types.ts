@@ -44,10 +44,11 @@ export type Invoice = {
   bankAccountNumber: string | null;
   bankIfscCode: string | null;
 
-  /** Live signature and beneficiary toggle of the invoice owner (not snapshotted). */
+  /** Live signature, beneficiary toggle and memo type of the invoice owner (not snapshotted). */
   owner?: {
     signatureImage: string | null;
     showBeneficiaryOnInvoice?: boolean;
+    memoType?: "CASH" | "DEBIT";
   } | null;
 
   /** Newest invoice in the owner's series: its FY, or all years for a format without a year token (only this one can be deleted). */
